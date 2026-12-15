@@ -8,7 +8,7 @@ A identidade, os estilos base e as cartas fictícias vêm do projeto original. A
 
 Use Node.js 24 e execute `npm test`. Não há dependências para instalar. Os testes verificam o JavaScript, as referências a arquivos e seções, o diretório de publicação e a lógica de configuração do firewall.
 
-O [GitHub Actions](https://github.com/Exteves/aidams-rib-website/actions/workflows/cloudflare.yml) executa os testes a cada push para `main`. A publicação usa a integração do Cloudflare Pages com o GitHub. Configure o projeto com estes valores.
+O [GitHub Actions](https://github.com/Exteves/aidams-rib-website/actions/workflows/cloudflare.yml) executa os testes a cada push para `main`. Após os testes, o fluxo aciona um Deploy Hook do Cloudflare Pages vinculado a `main`. O Pages busca o código diretamente no GitHub. Configure o projeto com estes valores.
 
 | Campo | Valor |
 | --- | --- |
@@ -20,7 +20,7 @@ O [GitHub Actions](https://github.com/Exteves/aidams-rib-website/actions/workflo
 | Diretório de saída | `public` |
 | Variável de build | `NODE_VERSION=24` |
 
-O Pages executa os testes antes de publicar, independentemente do GitHub Actions. Se os testes falharem, a versão anterior continua disponível. Para desfazer uma alteração, reverta o commit em `main`. A integração nativa não precisa de um token da Cloudflare no GitHub.
+O Pages repete os testes antes de publicar. Confira o resultado em **Workers & Pages → aidamsrib → Deployments**. O sucesso da etapa `deploy` no GitHub confirma o recebimento do pedido. Se os testes falharem, a versão anterior continua disponível. Para desfazer uma alteração, reverta o commit em `main`. Guarde o endereço do hook como segredo `PAGES_DEPLOY_HOOK` no GitHub Actions. Desative o disparo automático por push no Pages para evitar builds duplicados. Para testar a restrição geográfica, execute **Actions → Verify Brazil-only access → Run workflow** a partir de `main`.
 
 ## Acesso pelo Brasil
 

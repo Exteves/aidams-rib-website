@@ -20,3 +20,18 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm test
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency: pages-production
+    permissions: {}
+    steps:
+      - name: Request a Cloudflare Pages build of main
+        env:
+          DEPLOY_HOOK: ${{ secrets.PAGES_DEPLOY_HOOK }}
+        run: |
+          test -n "$DEPLOY_HOOK"
+          curl --fail --silent --show-error --max-time 60 --request POST "$DEPLOY_HOOK" --output /dev/null
