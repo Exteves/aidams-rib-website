@@ -28,5 +28,5 @@ wasm=target/wasm32-unknown-unknown/release/aidamsrib.wasm
 name="aidamsrib-$(sha256sum "$wasm" | cut -c1-12)"
 mkdir -p public/pkg
 rm -f public/pkg/aidamsrib-*.js public/pkg/aidamsrib-*.wasm
-wasm-bindgen --target web --no-typescript --out-dir public/pkg --out-name "$name" "$wasm"
+wasm-bindgen --target web --no-typescript --remove-name-section --remove-producers-section --out-dir public/pkg --out-name "$name" "$wasm"
 cargo run --locked --quiet -- "pkg/$name.js" > public/index.html
