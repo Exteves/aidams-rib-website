@@ -1,0 +1,11 @@
+{
+  "name": "aidams-rib-website",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "aidamsrib.com", "custom_domain": true },
+    { "pattern": "www.aidamsrib.com", "custom_domain": true }
+  ]
+}

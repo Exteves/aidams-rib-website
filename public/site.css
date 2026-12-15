@@ -1,0 +1,97 @@
+/* Hallmark · editorial product showcase · AIdam’s Rib DESIGN.md · signature: Até Adão deck */
+/* Critique: preserve the register layout and let the real illustrations lead. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url(assets/source-sans-3.woff2) format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root { --veil: oklch(20% .03 174 / .82); }
+.wrap { width: min(calc(100% - 2 * var(--gutter)), 1240px); margin-inline: auto; }
+header, footer { background: var(--color-field); color: var(--color-on-field); }
+header { border-bottom: var(--fillet); }
+footer { border-top: var(--fillet); }
+.bar, nav, .actions, form, .controls { display: flex; align-items: center; gap: var(--space-lg); }
+.bar, form, .controls { justify-content: space-between; }
+.bar { min-height: 88px; }
+.logo { width: 184px; margin-left: calc(-1 * var(--space-sm)); }
+nav { margin-left: auto; gap: 32px; }
+a, button, summary { cursor: pointer; }
+a { text-underline-offset: .22em; }
+a:hover, summary:hover { color: var(--color-gules); }
+:focus-visible { outline-width: 3px; outline-offset: var(--space-2xs); }
+.bar :focus-visible { outline-color: var(--color-or); }
+.bar a, .primary, button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; text-decoration: none; }
+.bar a:hover { color: var(--color-or); }
+.github { gap: var(--space-xs); border: 1px solid var(--color-field-edge); border-radius: var(--radius-control); padding: 0 var(--space-md); margin-left: var(--space-xs); }
+.hero, .split, .steps { display: grid; align-items: center; gap: 48px; }
+.hero { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); padding-block: var(--space-2xl) 48px; }
+h1 { font-size: clamp(var(--text-display), 5vw, 4.5rem); line-height: 1.05; max-width: 16ch; text-wrap: initial; }
+p { color: var(--color-muted); }
+.hero p { margin: var(--space-lg) 0 32px; font-size: clamp(1.1875rem, 1.55vw, 1.375rem); max-width: 43ch; line-height: 1.48; }
+.actions { flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); }
+.actions a { display: inline-flex; min-height: 44px; align-items: center; }
+.primary, button { padding: var(--space-xs) 20px; border-radius: var(--radius-control); font-weight: 500; }
+.primary { background: var(--color-accent); color: var(--color-accent-ink); min-height: 50px; }
+.primary:hover { background: var(--color-accent-hover); color: var(--color-accent-ink); }
+figure { margin: 0; }
+.deck { position: relative; width: 100%; aspect-ratio: 1.28; }
+.deck a { position: absolute; width: 39%; left: 30.5%; top: 0; transform-origin: 50% 90%; transition: translate var(--dur-short) var(--ease-out); cursor: zoom-in; }
+.deck a:first-child { transform: translate(-45%, 6%) rotate(-14deg); }
+.deck a:nth-child(2) { transform: translate(45%, 6%) rotate(14deg); }
+.deck a:hover, .deck a:focus-visible { translate: 0 calc(-1 * var(--space-xs)); }
+.deck a:focus-visible { z-index: 1; }
+.deck img { width: 100%; }
+figcaption, small { color: var(--color-muted); font-size: var(--text-sm); text-align: center; }
+figcaption { margin-top: var(--space-lg); }
+figcaption a { color: var(--color-accent); font-weight: 500; }
+.ruled { border-top: var(--fillet); padding-block: 48px var(--space-2xl); scroll-margin-top: var(--space-md); }
+.steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; align-items: start; }
+.steps svg { width: 34px; height: 34px; fill: none; stroke: var(--color-brass-ink); stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; margin-bottom: var(--space-md); }
+h2 { line-height: 1.15; letter-spacing: -.015em; }
+h3 { margin-bottom: var(--space-xs); letter-spacing: normal; }
+.split { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: 8%; }
+.split p { margin-block: var(--space-md); }
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 128px 1fr; align-items: baseline; }
+dl div, details { padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); }
+dt { justify-self: start; font-size: var(--text-sm); padding: var(--space-3xs) var(--space-xs); background: var(--color-doc-bg); border: 1px solid var(--color-doc-edge); border-radius: var(--radius-control); }
+div:nth-child(2) > dt { background: var(--color-rel-bg); color: var(--color-rel-ink); border-color: var(--color-rel-edge); }
+div:nth-child(3) > dt { background: var(--color-hyp-bg); color: var(--color-gules); border-color: var(--color-hyp-edge); }
+dd { margin: 0; }
+summary { font-weight: 500; }
+dialog { background: var(--color-paper); color: inherit; border: var(--fillet); width: min(440px, 95%); max-height: 96dvh; padding: var(--space-sm) 20px var(--space-md); }
+dialog::backdrop { background: var(--veil); }
+body:has(dialog[open]) { overflow: hidden; }
+dialog h2 { font-size: var(--text-title); }
+button { min-width: 44px; background: var(--color-surface); border: 1px solid var(--color-edge); color: inherit; }
+button:hover { background: var(--color-or-wash); }
+form button { font-size: 28px; line-height: 1; padding: 0; }
+#large { max-height: 68dvh; margin: var(--space-sm) auto; }
+small { display: block; margin-top: var(--space-xs); }
+@media (max-width: 60rem) {
+  .bar, nav { gap: var(--space-md); }
+  .hero, .steps { gap: var(--space-lg); }
+  .hero { padding-block: 48px; }
+  .logo { width: 160px; }
+  .split { gap: 32px; }
+  dl div { display: block; }
+  dt { margin-bottom: var(--space-xs); }
+}
+@media (max-width: 48rem) {
+  .bar { flex-wrap: wrap; padding-block: var(--space-xs); gap: 0; }
+  nav { order: 3; width: 100%; justify-content: space-between; gap: var(--space-2xs); font-size: clamp(.875rem, 3.85vw, 1rem); }
+  .hero, .split, .steps { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: var(--space-xl); padding-block: var(--space-xl); }
+  h1 { font-size: clamp(2.592rem, 10vw, 3.4rem); }
+  .hero p { margin-block: var(--space-md) var(--space-lg); }
+  figure { width: min(100%, 480px); margin: auto; }
+  .ruled { padding-block: 32px var(--space-xl); }
+  .steps { gap: 32px; }
+  .steps svg { margin-bottom: var(--space-xs); }
+  footer .bar { font-size: var(--text-sm); }
+}
+.controls { gap: var(--space-2xs); }
+.controls button { padding-inline: var(--space-xs); font-size: var(--text-sm); }
+button:active, .primary:active { background: var(--color-or); color: var(--color-field); }
+button:disabled { background: var(--color-disabled); color: var(--color-disabled-ink); cursor: default; }
