@@ -3,14 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 
-test('production serves only the two protected hostnames and the public directory', () => {
+test('Pages publishes only public/', () => {
   const config = JSON.parse(readFileSync('wrangler.jsonc', 'utf8'));
-  assert.equal(config.name, 'aidams-rib-website');
-  assert.equal(config.workers_dev, false);
-  assert.equal(config.preview_urls, false);
-  assert.deepEqual(config.assets, { directory: './public' });
-  assert.deepEqual(config.routes, ['aidamsrib.com', 'www.aidamsrib.com'].map(pattern =>
-    ({ pattern, custom_domain: true })));
+  assert.equal(config.pages_build_output_dir, './public');
 });
 
 test('local links, card images, scripts, stylesheets and fonts exist', () => {

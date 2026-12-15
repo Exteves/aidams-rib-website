@@ -1,8 +1,4 @@
 // Deployment tooling only. No credentials or server code are served to visitors.
-import { readFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
-
-const config = JSON.parse(readFileSync(new URL('./wrangler.jsonc', import.meta.url)));
 const domain = 'aidamsrib.com';
 const phase = 'http_request_firewall_custom';
 const rule = {
@@ -52,18 +48,8 @@ export async function ensureBrazilOnly(request, install = false) {
 
 if (import.meta.main) {
   const command = process.argv[2];
-  if (!['install', 'check', 'deploy'].includes(command)) throw new Error('Use install, check ou deploy.');
+  if (!['install', 'check'].includes(command)) throw new Error('Use install ou check.');
   if (!process.env.CLOUDFLARE_API_TOKEN) throw new Error('Defina CLOUDFLARE_API_TOKEN.');
-  if (config.workers_dev !== false || config.preview_urls !== false ||
-      config.routes.length !== 2 || ![domain, 'www.' + domain].every(host =>
-        config.routes.some(route => route.custom_domain && route.pattern === host))) {
-    throw new Error('Configuração de domínios incompatível com a regra de acesso.');
-  }
-  const account = await ensureBrazilOnly(api, command === 'install');
+  await ensureBrazilOnly(api, command === 'install');
   console.log('Regra de bloqueio verificada.');
-  if (command === 'deploy') {
-    execFileSync('node_modules/.bin/wrangler', ['deploy'], {
-      stdio: 'inherit', env: { ...process.env, CLOUDFLARE_ACCOUNT_ID: account }
-    });
-  }
 }
