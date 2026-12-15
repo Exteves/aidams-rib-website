@@ -2,6 +2,7 @@
   "name": "aidams-rib-website",
   "private": true,
   "scripts": {
-    "test": "node --check public/cards.js && node --test"
+    "test": "npm run build && node --test",
+    "build": "bash build.sh"
   }
 }

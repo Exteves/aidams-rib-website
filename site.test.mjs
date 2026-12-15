@@ -18,7 +18,7 @@ test('local links, card images, scripts, stylesheets and fonts exist', () => {
   }
   refs.push('assets/back.svg');
   for (const ref of refs) {
-    if (ref.startsWith('https://')) continue;
+    if (ref.startsWith('https://') || ref.startsWith('mailto:')) continue;
     if (ref.startsWith('#')) {
       assert.ok(html.includes('id="' + ref.slice(1) + '"'), ref);
       continue;
@@ -28,4 +28,15 @@ test('local links, card images, scripts, stylesheets and fonts exist', () => {
     const file = statSync(path);
     assert.ok(file.isFile() && file.size > 0, ref);
   }
+});
+
+test('Yew renders the order form before hydration and produces a matching WebAssembly bundle', () => {
+  const html = readFileSync('public/index.html', 'utf8');
+  assert.match(html, /id="encomendar"/);
+  assert.match(html, /href="mailto:[^"]+subject=/);
+  assert.match(html, /Estimativa: R\$ 150 a R\$ 270/);
+  const [, module] = html.match(/import init from "\.\/(pkg\/aidamsrib-[a-f0-9]+)\.js"/);
+  const js = readFileSync('public/' + module + '.js', 'utf8');
+  assert.ok(js.includes(module.slice(4) + '_bg.wasm'));
+  assert.ok(WebAssembly.validate(readFileSync('public/' + module + '_bg.wasm')));
 });

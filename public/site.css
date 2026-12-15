@@ -95,3 +95,52 @@ small { display: block; margin-top: var(--space-xs); }
 .controls button { padding-inline: var(--space-xs); font-size: var(--text-sm); }
 button:active, .primary:active { background: var(--color-or); color: var(--color-field); }
 button:disabled { background: var(--color-disabled); color: var(--color-disabled-ink); cursor: default; }
+
+.order {
+  padding-block: var(--space-2xl);
+  background: var(--color-field);
+  color: var(--color-on-field);
+  border-block: var(--fillet);
+}
+.order + .ruled { border-top: 0; }
+.order p, .order .address { color: var(--color-on-field-muted); }
+.order .primary { background: var(--color-or); color: var(--color-field); }
+.order .primary:hover { background: var(--color-or-wash); }
+.order :focus-visible { outline-color: var(--color-or); }
+.address { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); }
+.quote {
+  padding-left: var(--space-xl);
+  border-left: 1px solid var(--color-field-rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem;
+  gap: var(--space-lg) var(--space-md);
+  align-items: center;
+}
+.quote h3, .quote output, .quote p { grid-column: 1 / -1; }
+.quote h3 { font-size: var(--text-section); color: var(--color-or); margin: 0; }
+.quote input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  font-variant-numeric: tabular-nums;
+}
+.quote output {
+  border-top: 1px solid var(--color-field-rule);
+  padding-top: var(--space-md);
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+}
+.quote p { margin: 0; font-size: var(--text-sm); }
+@media (max-width: 60rem) {
+  .quote { padding-left: var(--space-lg); }
+  nav { column-gap: var(--space-sm); }
+}
+@media (max-width: 48rem) {
+  .order { padding-block: var(--space-xl); }
+  .quote { padding: var(--space-lg) 0 0; border: 0; border-top: var(--fillet); gap: var(--space-md); }
+  nav { flex-wrap: wrap; }
+}

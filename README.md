@@ -1,12 +1,14 @@
 # AIdam’s Rib
 
-Vitrine em português do [projeto de genealogia](https://github.com/Exteves/aidamsrib). Abra [public/index.html](public/index.html) diretamente no navegador. Não há compilação, backend, coleta de dados ou dependências externas em tempo de execução.
+Vitrine em português do [projeto de genealogia](https://github.com/Exteves/aidamsrib). O site usa Yew para gerar HTML estático durante a compilação e WebAssembly para ativar o visualizador de cartas e a estimativa do baralho no navegador. Não há backend. O contato abre o aplicativo de e-mail do visitante.
 
 A identidade, os estilos base e as cartas fictícias vêm do projeto original. As licenças do projeto e da Source Sans 3 estão em [public/assets](public/assets). Nunca copie árvores privadas para a pasta pública.
 
 ## Testes e publicação no Cloudflare Pages
 
-Use Node.js 24 e execute `npm test`. Não há dependências para instalar. Os testes verificam o JavaScript, as referências a arquivos e seções, o diretório de publicação e a lógica de configuração do firewall.
+Em Linux x86-64, use Node.js 24, Bash, um compilador C com os arquivos de desenvolvimento da libc, curl e tar. Execute `npm test` para compilar as duas versões do aplicativo e validar os arquivos. O script instala Rust pelo rustup caso necessário, adiciona o destino WebAssembly e verifica o SHA-256 do wasm-bindgen. Para outros sistemas, instale a versão do wasm-bindgen indicada em `build.sh` no PATH antes de compilar.
+
+Para conferir o site localmente, rode `npm run build` e sirva `public/` por HTTP, por exemplo com `python3 -m http.server 8080 --directory public`. Abra http://localhost:8080. Edite os componentes em `src/` e os estilos em `public/`. O HTML e os arquivos em `public/pkg/` são gerados. O preço estimado e o endereço de atendimento ficam em `src/order.rs`.
 
 O [GitHub Actions](https://github.com/Exteves/aidams-rib-website/actions/workflows/cloudflare.yml) executa os testes a cada push para `main`. Após os testes, o fluxo aciona um Deploy Hook do Cloudflare Pages vinculado a `main`. O Pages busca o código diretamente no GitHub. Configure o projeto com estes valores.
 
