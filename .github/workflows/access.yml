@@ -1,0 +1,26 @@
+name: Verify Brazil-only access
+on: workflow_dispatch
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check both domains and a static asset from outside Brazil
+        shell: bash
+        run: |
+          set -euo pipefail
+          country=$(curl -fsS --max-time 15 https://www.cloudflare.com/cdn-cgi/trace | sed -n 's/^loc=//p')
+          echo "Runner country: $country"
+          [[ "$country" =~ ^[A-Z]{2}$ && "$country" != BR ]]
+          failed=0
+          for host in aidamsrib.com www.aidamsrib.com; do
+            for path in / /assets/seamstress.svg; do
+              status=$(curl -sS --max-time 15 -D headers -o /dev/null -w '%{http_code}' "https://$host$path")
+              echo "$host$path returned $status"
+              if [[ "$status" != 403 ]] || ! grep -iq '^cf-ray:' headers; then
+                failed=1
+              fi
+            done
+          done
+          exit "$failed"
