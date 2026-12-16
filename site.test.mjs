@@ -44,7 +44,9 @@ test('Yew renders the order form before hydration and produces a matching WebAss
 });
 
 test('Pages restricts scripts, framing and browser capabilities on every path', () => {
-  const [pattern, ...lines] = readFileSync('public/_headers', 'utf8').trim().split('\n');
+  const [global, home] = readFileSync('public/_headers', 'utf8').trim().split(/\r?\n\r?\n/);
+  assert.match(home, /^\/\s+Cache-Control: .*no-transform/);
+  const [pattern, ...lines] = global.split('\n');
   assert.equal(pattern, '/*');
   const headers = Object.fromEntries(lines.map(line => line.trim().split(': ')));
   const csp = headers['Content-Security-Policy'].split('; ');
