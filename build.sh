@@ -2,7 +2,13 @@
 set -euo pipefail
 export PATH="$HOME/.cargo/bin:$PATH"
 if ! command -v rustup >/dev/null; then
-  curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --no-modify-path
+  installer_dir=$(mktemp -d)
+  installer="$installer_dir/rustup-init"
+  trap 'rm -f "$installer" && rmdir "$installer_dir"' EXIT
+  curl -fsSL --retry 3 https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-unknown-linux-gnu/rustup-init -o "$installer"
+  echo "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55  $installer" | sha256sum -c -
+  chmod +x "$installer"
+  "$installer" -y --profile minimal --no-modify-path --default-toolchain 1.100.1
 fi
 if [[ "$(rustc --version 2>/dev/null || true)" != "rustc 1.100.1 "* ]]; then
   rustup toolchain install 1.100.1 --profile minimal
@@ -29,4 +35,5 @@ name="aidamsrib-$(sha256sum "$wasm" | cut -c1-12)"
 mkdir -p public/pkg
 rm -f public/pkg/aidamsrib-*.js public/pkg/aidamsrib-*.wasm
 wasm-bindgen --target web --no-typescript --remove-name-section --remove-producers-section --out-dir public/pkg --out-name "$name" "$wasm"
-cargo run --locked --quiet -- "pkg/$name.js" > public/index.html
+printf 'import init from "./%s.js";\nawait init();\n' "$name" > "public/pkg/$name-init.js"
+cargo run --locked --quiet -- "pkg/$name-init.js" > public/index.html

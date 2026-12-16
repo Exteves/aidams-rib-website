@@ -37,3 +37,11 @@ A restrição fica na Cloudflare. O código deste repositório público pode ser
 2. Na conta da Cloudflare, configure um [redirecionamento em massa](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/) do endereço real do projeto em `pages.dev` para `https://aidamsrib.com/`. Inclua subdomínios e subcaminhos e preserve o caminho e a consulta. Assim, URLs individuais de implantação também passam pelo domínio protegido.
 
 Associe `aidamsrib.com` e `www.aidamsrib.com` em **Pages → Custom domains**. Mantenha o proxy e o HTTPS ativos. Verifique a página e um arquivo como `/assets/seamstress.svg` em ambos os domínios. Espere HTTP 200 no Brasil e 403 fora do país. A localização depende do IP de saída, inclusive em VPNs. Teste também o redirecionamento do endereço principal e de uma implantação em `pages.dev`.
+
+## Segurança
+
+O arquivo `public/_headers` restringe a execução de scripts e a incorporação em outros sites. O carregador do Yew fica em um módulo externo da própria origem. A diretiva `wasm-unsafe-eval` permite compilar WebAssembly. O HSTS vale por 180 dias em cada host, sem preload. Mantenha HTTPS e certificados válidos inclusive durante migrações.
+
+O GitHub Actions executa `cargo audit` em cada push para `main` e às terças-feiras. Vulnerabilidades conhecidas interrompem a implantação. Avisos de manutenção aparecem nos logs para acompanhamento. O fluxo de verificação geográfica também roda às terças-feiras. As verificações agendadas não publicam o site.
+
+Para atualizar o cargo-audit, reveja a versão e o SHA-256 do arquivo de release no fluxo. Aplique o mesmo cuidado aos instaladores do rustup e wasm-bindgen em `build.sh`. Mantenha os segredos de implantação fora de `public/` e do histórico do Git.

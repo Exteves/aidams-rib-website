@@ -35,8 +35,30 @@ test('Yew renders the order form before hydration and produces a matching WebAss
   assert.match(html, /id="encomendar"/);
   assert.match(html, /href="mailto:[^"]+subject=/);
   assert.match(html, /Estimativa: R\$ 150 a R\$ 270/);
-  const [, module] = html.match(/import init from "\.\/(pkg\/aidamsrib-[a-f0-9]+)\.js"/);
+  const [, module] = html.match(/src="(pkg\/aidamsrib-[a-f0-9]+)-init\.js"/);
+  const entry = readFileSync('public/' + module + '-init.js', 'utf8');
+  assert.ok(entry.includes('./' + module.slice(4) + '.js'));
   const js = readFileSync('public/' + module + '.js', 'utf8');
   assert.ok(js.includes(module.slice(4) + '_bg.wasm'));
   assert.ok(WebAssembly.validate(readFileSync('public/' + module + '_bg.wasm')));
+});
+
+test('Pages restricts scripts, framing and browser capabilities on every path', () => {
+  const [pattern, ...lines] = readFileSync('public/_headers', 'utf8').trim().split('\n');
+  assert.equal(pattern, '/*');
+  const headers = Object.fromEntries(lines.map(line => line.trim().split(': ')));
+  const csp = headers['Content-Security-Policy'].split('; ');
+  for (const policy of ["default-src 'none'", "script-src 'self' 'wasm-unsafe-eval'",
+    "frame-ancestors 'none'", "base-uri 'none'", "form-action 'none'"]) {
+    assert.ok(csp.includes(policy), policy);
+  }
+  assert.equal(headers['X-Frame-Options'], 'DENY');
+  assert.equal(headers['X-Content-Type-Options'], 'nosniff');
+  assert.equal(headers['Referrer-Policy'], 'no-referrer');
+  assert.match(headers['Strict-Transport-Security'], /^max-age=15552000$/);
+  for (const feature of ['camera', 'microphone', 'geolocation']) {
+    assert.ok(headers['Permissions-Policy'].includes(feature + '=()'));
+  }
+  const html = readFileSync('public/index.html', 'utf8');
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)|\son\w+=|\sstyle=/i);
 });

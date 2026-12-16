@@ -58,6 +58,7 @@ pub fn GettingStarted() -> Html {
             <h2>{"Dúvidas frequentes"}</h2>
             <details><summary>{"O projeto é gratuito?"}</summary><p>{"Sim, para pesquisa pessoal e familiar. A encomenda do baralho impresso é opcional e paga à parte. O agente de IA e a emissão de certidões podem ter custos próprios. Consulte a "}<a href="assets/aidamsrib-LICENSE.txt">{"licença"}</a>{"."}</p></details>
             <details><summary>{"O que preciso para começar?"}</summary><p>{"Um computador com Ubuntu, Debian ou WSL no Windows, um agente de código com acesso ao terminal e uma conta gratuita no FamilySearch."}</p></details>
+            <details><summary>{"Quais dados preciso enviar para pedir um orçamento?"}</summary><p>{"Basta informar a quantidade de cartas. O cálculo acontece no seu navegador. O botão abre um rascunho no seu aplicativo de e-mail e você decide se quer enviá-lo. Não inclua fotos, certidões ou dados de familiares no primeiro contato."}</p></details>
             <details><summary>{"Onde ficam os dados da minha família?"}</summary><p>{"A árvore e os documentos ficam na pasta do projeto no seu computador. O agente de IA pode enviar conteúdo ao provedor do modelo. Confira as configurações de privacidade antes de usar documentos pessoais."}</p></details>
             <details><summary>{"Posso levar a árvore para outro programa?"}</summary><p>{"Sim. Peça ao agente para exportar a árvore em GEDCOM, formato aceito por outros programas de genealogia."}</p></details>
           </div>
