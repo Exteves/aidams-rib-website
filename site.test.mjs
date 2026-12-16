@@ -64,3 +64,14 @@ test('Pages restricts scripts, framing and browser capabilities on every path', 
   const html = readFileSync('public/index.html', 'utf8');
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)|\son\w+=|\sstyle=/i);
 });
+
+test('the Até Adão gallery uses the collectible format on both sides', () => {
+  for (const face of ['seamstress', 'journalist', 'farmer', 'back']) {
+    const svg = readFileSync(`public/assets/${face}.svg`, 'utf8');
+    assert.match(svg, /<svg [^>]*viewBox="0 0 360 503"/, face);
+    if (face === 'back') continue;
+    for (const icon of ['profissao', 'aparencia', 'vida', 'conquista']) {
+      assert.ok(svg.includes(`class="icon-${icon}"`), `${face}: ${icon}`);
+    }
+  }
+});

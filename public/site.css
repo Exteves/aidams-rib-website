@@ -35,8 +35,8 @@ p { color: var(--color-muted); }
 .primary { background: var(--color-accent); color: var(--color-accent-ink); min-height: 50px; }
 .primary:hover { background: var(--color-accent-hover); color: var(--color-accent-ink); }
 figure { margin: 0; }
-.deck { position: relative; width: 100%; aspect-ratio: 1.28; }
-.deck a { position: absolute; width: 39%; left: 30.5%; top: 0; transform-origin: 50% 90%; transition: translate var(--dur-short) var(--ease-out); cursor: zoom-in; }
+.deck { position: relative; width: 100%; aspect-ratio: 1.55; }
+.deck a { position: absolute; width: 40%; left: 30%; top: 0; transform-origin: 50% 90%; transition: translate var(--dur-short) var(--ease-out); cursor: zoom-in; }
 .deck a:first-child { transform: translate(-45%, 6%) rotate(-14deg); }
 .deck a:nth-child(2) { transform: translate(45%, 6%) rotate(14deg); }
 .deck a:hover, .deck a:focus-visible { translate: 0 calc(-1 * var(--space-xs)); }
@@ -60,14 +60,14 @@ div:nth-child(2) > dt { background: var(--color-rel-bg); color: var(--color-rel-
 div:nth-child(3) > dt { background: var(--color-hyp-bg); color: var(--color-gules); border-color: var(--color-hyp-edge); }
 dd { margin: 0; }
 summary { font-weight: 500; }
-dialog { background: var(--color-paper); color: inherit; border: var(--fillet); width: min(440px, 95%); max-height: 96dvh; padding: var(--space-sm) 20px var(--space-md); }
+dialog { background: var(--color-paper); color: inherit; border: var(--fillet); width: min(540px, 95%); max-height: 96dvh; padding: var(--space-sm) 20px var(--space-md); }
 dialog::backdrop { background: var(--veil); }
 body:has(dialog[open]) { overflow: hidden; }
 dialog h2 { font-size: var(--text-title); }
 button { min-width: 44px; background: var(--color-surface); border: 1px solid var(--color-edge); color: inherit; }
 button:hover { background: var(--color-or-wash); }
 form button { font-size: 28px; line-height: 1; padding: 0; }
-#large { max-height: 68dvh; margin: var(--space-sm) auto; }
+#large { width: min(100%, calc(68dvh * 360 / 503)); margin: var(--space-sm) auto; }
 small { display: block; margin-top: var(--space-xs); }
 @media (max-width: 60rem) {
   .bar, nav { gap: var(--space-md); }

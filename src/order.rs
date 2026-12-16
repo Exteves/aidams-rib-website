@@ -37,7 +37,7 @@ pub fn Order() -> Html {
           <div class="wrap split">
             <div>
               <h2>{"Encomende o baralho da sua família"}</h2>
-              <p>{"Uma carta para cada pessoa, com ilustração e um pouco da sua história. Preparamos o baralho completo da sua família e imprimimos em tamanho padrão de pôquer (63 × 88 mm)."}</p>
+              <p>{"Uma carta para cada pessoa, com ilustração e um pouco da sua história. Imprimimos o baralho completo da sua família no formato padrão de carta colecionável (63 × 88 mm)."}</p>
               <p>{"Para encomendar, basta entrar em contato. Você pode começar só com o número de pessoas."}</p>
               <a class="primary" id="contact" href={contact}>{"Pedir orçamento por e-mail"}</a>
               <span class="address">{EMAIL}</span>

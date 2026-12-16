@@ -91,9 +91,9 @@ fn App() -> Html {
             <section class="wrap ruled split" id="cartas">
               <div>
                 <h2>{"Baralho Até Adão"}</h2>
-                <p>{"Cada pessoa da árvore ganha uma carta ilustrada. Os detalhes que você reúne sobre aparência, ofício e conquistas ajudam a contar a história dela."}</p>
-                <p>{"Veja como a carta de Rosa dos Linhos, personagem fictícia, distingue as fontes de cada informação."}</p>
-                <a href="assets/seamstress.svg" id="rosa" onclick={open(2)}>{"Ver a carta de Rosa"}</a>
+                <p>{"Cada pessoa da árvore ganha uma carta ilustrada. O martelo indica a profissão, o olho destaca a aparência, o broto marca o resumo da vida e o troféu acompanha as conquistas."}</p>
+                <p>{"Na carta de Rosa dos Linhos, personagem fictícia, o nascimento aparece no topo e o óbito no rodapé. Veja o que se sabe sobre ela."}</p>
+                <a href={CARDS[2].front} id="rosa" onclick={open(2)}>{"Ver a carta de Rosa"}</a>
               </div>
               <dl>
                 <div><dt>{"Documentado"}</dt><dd>{"Rosa nasceu em São Luís, no Maranhão, em 1842."}</dd></div>
