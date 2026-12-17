@@ -113,3 +113,15 @@ test('the showcase links to all four full-size screenshots before hydration', ()
   }
   assert.ok(section.includes('src="assets/vitrine/leque.jpg"'));
 });
+
+test('the deployed stylesheet matches the current gallery and changes URL with its content', async () => {
+  const { createHash } = await import('node:crypto');
+  const css = readFileSync('public/site.css');
+  const version = createHash('sha256').update(css).digest('hex').slice(0, 12);
+  const file = `site-${version}.css`;
+  const html = readFileSync('public/index.html', 'utf8');
+  assert.ok(html.includes(`href="${file}"`));
+  assert.deepEqual(readFileSync('public/' + file), css);
+  const picker = html.split('class="screen-picker"')[1].split('</ul>')[0];
+  assert.equal(picker.match(/<li>/g).length, 4);
+});

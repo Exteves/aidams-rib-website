@@ -69,6 +69,7 @@ fn App() -> Html {
         <>
           <Header />
           <main>
+            <div class="opening">
             <section class="wrap hero">
               <div>
                 <h1>{"Descubra as raízes da sua família."}</h1>
@@ -87,8 +88,9 @@ fn App() -> Html {
                 <figcaption><a href={CARDS[2].front} onclick={open(2)} id="open">{"Ampliar cartas"}</a>{" do baralho Até Adão"}</figcaption>
               </figure>
             </section>
-            <Research />
+            </div>
             <content::Showcase />
+            <Research />
             <section class="wrap ruled split" id="cartas">
               <div>
                 <h2>{"Baralho Até Adão"}</h2>
@@ -96,11 +98,14 @@ fn App() -> Html {
                 <p>{"Na carta de Rosa dos Linhos, personagem fictícia, o nascimento aparece no topo e o óbito no rodapé. Veja o que se sabe sobre ela."}</p>
                 <a href={CARDS[2].front} id="rosa" onclick={open(2)}>{"Ver a carta de Rosa"}</a>
               </div>
+              <div class="evidence">
+              <img src={CARDS[2].front} alt={CARDS[2].description} loading="lazy" width="360" height="503" />
               <dl>
                 <div><dt>{"Documentado"}</dt><dd>{"Rosa nasceu em São Luís, no Maranhão, em 1842."}</dd></div>
                 <div><dt>{"Relato"}</dt><dd>{"Ensinou o ofício de costureira a aprendizes da vizinhança."}</dd></div>
                 <div><dt>{"Hipótese"}</dt><dd>{"É possível que Rosa tivesse olhos verdes."}</dd></div>
               </dl>
+              </div>
             </section>
             <Order />
             <GettingStarted />

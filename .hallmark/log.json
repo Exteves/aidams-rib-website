@@ -1,0 +1,32 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "family album",
+  "theme": "brand",
+  "axes": "ivory/humanist/green",
+  "hero": "Stage",
+  "nav": "masthead",
+  "footer": "bookend",
+  "imagery": "product",
+  "photos": [],
+  "entry": "deck",
+  "fingerprint": "family-album",
+  "sections": [
+   "hero",
+   "showcase",
+   "research",
+   "cards",
+   "order",
+   "start",
+   "footer"
+  ],
+  "signature": "three illustrated family cards",
+  "waived": [
+   "23"
+  ],
+  "prompt": "Redesign the family genealogy website and separate the gallery controls",
+  "date": "2026-12-17"
+ }
+]

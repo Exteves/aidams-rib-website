@@ -37,3 +37,8 @@ rm -f public/pkg/aidamsrib-*.js public/pkg/aidamsrib-*.wasm
 wasm-bindgen --target web --no-typescript --remove-name-section --remove-producers-section --out-dir public/pkg --out-name "$name" "$wasm"
 printf 'import init from "./%s.js";\nawait init();\n' "$name" > "public/pkg/$name-init.js"
 cargo run --locked --quiet -- "pkg/$name-init.js" > public/index.html
+
+# Give each revision a fresh URL even while browsers cache the previous CSS.
+style="site-$(sha256sum public/site.css | cut -c1-12).css"
+cp public/site.css "public/$style"
+sed -i "s|href=\"site.css\"|href=\"$style\"|" public/index.html

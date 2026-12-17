@@ -108,7 +108,8 @@ pub fn Showcase() -> Html {
           <div>
             <h2 id="showcase-heading">{"A família de Rosa no AIdam’s Rib"}</h2>
             <p>{"Explore as telas do projeto com uma família fictícia."}</p>
-            <div class="screen-picker" role="group" aria-label="Telas do projeto">
+          </div>
+          <ul class="screen-picker" aria-label="Telas do projeto">
               {for screens.iter().enumerate().map(|(index, &(name, path, _, _))| {
                   let current = current.clone();
                   let active = *current == index;
@@ -119,17 +120,26 @@ pub fn Showcase() -> Html {
                       }
                   });
                   html! {
+                    <li>
                     <a href={path} {onclick} aria-current={active.to_string()} aria-controls="screen">
+                      <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={match index {
+                          0 => "M2 18a10 10 0 0 1 20 0H2Zm5 0a5 5 0 0 1 10 0M12 8v5M5 11l3.5 3.5M19 11l-3.5 3.5",
+                          1 => "M9 3h6v5H9zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4",
+                          2 => "M4 3h16v18H4zM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM7 18c0-5 10-5 10 0",
+                          _ => "M3 12h4m4 0h10M9 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm0 0V4m7 8v7m-2 0h4M7 4h4",
+                        }}/>
+                      </svg>
                       {name}
                     </a>
+                    </li>
                   }
               })}
-            </div>
-          </div>
+          </ul>
           <figure id="screen" aria-live="polite" aria-atomic="true">
             <a href={src} target="_blank" rel="noopener" aria-label={format!("Ampliar imagem de {title} em nova aba")}>
               <img {src} {alt} loading="lazy" width="1920" height="1065" />
-              <span>{"Ampliar imagem"}<span aria-hidden="true">{" ↗"}</span></span>
+              <span>{"Ampliar imagem"}<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
             </a>
             <figcaption>{caption}</figcaption>
           </figure>
