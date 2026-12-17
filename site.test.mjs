@@ -34,7 +34,8 @@ test('Yew renders the order form before hydration and produces a matching WebAss
   const html = readFileSync('public/index.html', 'utf8');
   assert.match(html, /id="encomendar"/);
   assert.match(html, /href="mailto:[^"]+subject=/);
-  assert.match(html, /Estimativa: R\$ 150 a R\$ 270/);
+  assert.match(html, /R\$ 10 por carta/);
+  assert.match(html, /Subtotal: R\$ 300<\/output>/);
   const [, module] = html.match(/src="(pkg\/aidamsrib-[a-f0-9]+)-init\.js"/);
   const entry = readFileSync('public/' + module + '-init.js', 'utf8');
   assert.ok(entry.includes('./' + module.slice(4) + '.js'));

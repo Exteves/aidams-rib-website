@@ -2,12 +2,11 @@ use web_sys::HtmlInputElement;
 use yew::prelude::*;
 
 const EMAIL: &str = "mirandarenan.e@gmail.com";
-const MIN_PRICE: u64 = 5;
-const MAX_PRICE: u64 = 9;
+const PRICE_PER_CARD: u64 = 10;
 
-fn estimate(count: &str) -> Option<(u64, u64)> {
+fn subtotal(count: &str) -> Option<u64> {
     let n = u64::from(count.parse::<u32>().ok()?);
-    (n > 0).then_some((n * MIN_PRICE, n * MAX_PRICE))
+    (n > 0).then_some(n * PRICE_PER_CARD)
 }
 
 #[component]
@@ -24,8 +23,8 @@ pub fn Order() -> Html {
             count.set(event.target_unchecked_into::<HtmlInputElement>().value());
         })
     };
-    let range = estimate(&count);
-    let quantity = match range {
+    let total = subtotal(&count);
+    let quantity = match total {
         Some(_) if *ready => format!("Quantidade%20de%20cartas%3A%20{}", *count),
         _ => String::new(),
     };
@@ -43,17 +42,17 @@ pub fn Order() -> Html {
               <span class="address">{EMAIL}</span>
             </div>
             <div class="quote">
-              <h3>{format!("R$ {MIN_PRICE} a R$ {MAX_PRICE} por carta")}</h3>
+              <h3>{format!("R$ {PRICE_PER_CARD} por carta")}</h3>
               <label for="quantity">{"Quantas pessoas entram no baralho?"}</label>
               <input id="quantity" type="number" inputmode="numeric" min="1" step="1"
                 disabled={!*ready} value={(*count).clone()} {oninput} aria-describedby="total" />
               <output id="total" for="quantity" aria-live="polite">
-                {match range {
-                    Some((low, high)) => format!("Estimativa: R$ {low} a R$ {high}"),
+                {match total {
+                    Some(amount) => format!("Subtotal: R$ {amount}"),
                     None => "Digite um número inteiro maior que zero.".to_owned(),
                 }}
               </output>
-              <p>{"O preço final depende da quantidade e dos detalhes de cada carta. Frete à parte."}</p>
+              <p>{"Frete à parte."}</p>
             </div>
           </div>
         </section>
@@ -65,11 +64,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn estimate_is_per_person() {
-        assert_eq!(estimate("1"), Some((5, 9)));
-        assert_eq!(estimate("30"), Some((150, 270)));
+    fn subtotal_is_per_person() {
+        assert_eq!(subtotal("1"), Some(10));
+        assert_eq!(subtotal("30"), Some(300));
         for invalid in ["", "0", "-1", "3.5", "1e4"] {
-            assert_eq!(estimate(invalid), None);
+            assert_eq!(subtotal(invalid), None);
         }
     }
 }
