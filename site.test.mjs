@@ -99,3 +99,17 @@ test('link previews work from the static head without JavaScript', () => {
   assert.equal(jpeg.readUInt16BE(frame + 5), Number(tags['og:image:height']));
   assert.equal(jpeg.readUInt16BE(frame + 7), Number(tags['og:image:width']));
 });
+
+test('the showcase links to all four full-size screenshots before hydration', () => {
+  const html = readFileSync('public/index.html', 'utf8');
+  assert.ok(html.includes('href="#vitrine"'));
+  const section = html.split('id="vitrine"')[1].split('</section>')[0];
+  for (const name of ['leque', 'arvore', 'perfil', 'tempo']) {
+    const path = 'assets/vitrine/' + name + '.jpg';
+    assert.ok(section.includes('href="' + path + '"'));
+    const jpeg = readFileSync('public/' + path);
+    assert.equal(jpeg.readUInt16BE(0), 0xffd8);
+    assert.ok(jpeg.length < 300_000);
+  }
+  assert.ok(section.includes('src="assets/vitrine/leque.jpg"'));
+});

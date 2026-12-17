@@ -75,7 +75,7 @@ fn App() -> Html {
                 <p>{"O AIdam’s Rib usa IA para ler certidões, reunir relatos e montar sua árvore genealógica com você, em português."}</p>
                 <div class="actions">
                   <a class="primary" href="#comecar">{"Começar minha árvore"}</a>
-                  <a href="#pesquisa">{"Como funciona"}</a>
+                  <a href="#vitrine">{"Ver telas do projeto"}</a>
                 </div>
               </div>
               <figure>
@@ -88,6 +88,7 @@ fn App() -> Html {
               </figure>
             </section>
             <Research />
+            <content::Showcase />
             <section class="wrap ruled split" id="cartas">
               <div>
                 <h2>{"Baralho Até Adão"}</h2>

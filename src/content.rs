@@ -72,3 +72,67 @@ pub fn Footer() -> Html {
         <footer><div class="wrap bar"><a href="#inicio">{"Voltar ao início"}</a><a href="https://github.com/Exteves/aidamsrib">{"AIdam’s Rib no GitHub"}</a></div></footer>
     }
 }
+
+#[component]
+pub fn Showcase() -> Html {
+    let screens = [
+        (
+            "Leque",
+            "assets/vitrine/leque.jpg",
+            "Veja quatro gerações de uma vez. Cada faixa do leque reúne os antepassados de uma geração.",
+            "Leque de Rosa dos Linhos com os ramos paterno e materno em cores diferentes",
+        ),
+        (
+            "Árvore",
+            "assets/vitrine/arvore.jpg",
+            "Siga os vínculos de Rosa até os pais e avós. Escolha outra pessoa na árvore para explorar o ramo dela.",
+            "Rosa ligada aos pais Antônio e Clara e aos quatro avós em três colunas",
+        ),
+        (
+            "Perfil",
+            "assets/vitrine/perfil.jpg",
+            "Confira de onde veio cada informação. O caderno de memórias da família conta que Rosa era costureira.",
+            "Perfil de Rosa com os relatos sobre nascimento e profissão ao lado da carta ilustrada",
+        ),
+        (
+            "Linha do tempo",
+            "assets/vitrine/tempo.jpg",
+            "Acompanhe a família pelo mapa, década a década. Nos anos 1750, os registros apontam para três cidades do Maranhão.",
+            "Mapa com eventos familiares em Alcântara, São Luís e Caxias na década de 1750",
+        ),
+    ];
+    let current = use_state(|| 0usize);
+    let (title, src, caption, alt) = screens[*current];
+    html! {
+        <section class="wrap ruled showcase" id="vitrine" aria-labelledby="showcase-heading">
+          <div>
+            <h2 id="showcase-heading">{"A família de Rosa no AIdam’s Rib"}</h2>
+            <p>{"Explore as telas do projeto com uma família fictícia."}</p>
+            <div class="screen-picker" role="group" aria-label="Telas do projeto">
+              {for screens.iter().enumerate().map(|(index, &(name, path, _, _))| {
+                  let current = current.clone();
+                  let active = *current == index;
+                  let onclick = Callback::from(move |event: MouseEvent| {
+                      if !event.ctrl_key() && !event.meta_key() && !event.shift_key() && !event.alt_key() {
+                          event.prevent_default();
+                          current.set(index);
+                      }
+                  });
+                  html! {
+                    <a href={path} {onclick} aria-current={active.to_string()} aria-controls="screen">
+                      {name}
+                    </a>
+                  }
+              })}
+            </div>
+          </div>
+          <figure id="screen" aria-live="polite" aria-atomic="true">
+            <a href={src} target="_blank" rel="noopener" aria-label={format!("Ampliar imagem de {title} em nova aba")}>
+              <img {src} {alt} loading="lazy" width="1920" height="1065" />
+              <span>{"Ampliar imagem"}<span aria-hidden="true">{" ↗"}</span></span>
+            </a>
+            <figcaption>{caption}</figcaption>
+          </figure>
+        </section>
+    }
+}
