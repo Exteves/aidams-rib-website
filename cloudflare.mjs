@@ -1,16 +1,17 @@
 // Deployment tooling only. No credentials or server code are served to visitors.
 const domain = 'aidamsrib.com';
 const phase = 'http_request_firewall_custom';
+const originalBlock = '(http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country ne "BR")';
 const rule = {
   description: 'AIdam’s Rib - Brasil',
-  expression: '(http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country ne "BR")',
+  expression: '(http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country ne "BR" and not (cf.verified_bot_category eq "Page Preview" and http.request.method in {"GET" "HEAD"} and http.request.uri.path in {"/" "/assets/social.jpg"}))',
   action: 'block',
   enabled: true
 };
 
-async function api(path, body) {
+async function api(path, body, method = body ? 'POST' : 'GET') {
   const response = await fetch('https://api.cloudflare.com/client/v4/' + path, {
-    method: body ? 'POST' : 'GET',
+    method,
     headers: {
       Authorization: 'Bearer ' + process.env.CLOUDFLARE_API_TOKEN,
       'Content-Type': 'application/json'
@@ -34,7 +35,12 @@ export async function ensureBrazilOnly(request, install = false) {
       await request(base, { name: 'Custom rules', kind: 'zone', phase, rules: [rule] });
     } else {
       const { rules = [] } = await request(entrypoint);
-      if (!rules.some(r => r.description === rule.description || r.expression === rule.expression)) {
+      const first = rules[0];
+      if (first?.expression === originalBlock && first.action === 'block' && first.enabled) {
+        await request(base + '/' + set.id + '/rules/' + first.id, {
+          ...rule, description: first.description
+        }, 'PATCH');
+      } else if (!rules.some(r => r.description === rule.description || r.expression === rule.expression)) {
         await request(base + '/' + set.id + '/rules', { ...rule, position: { index: 1 } });
       }
     }

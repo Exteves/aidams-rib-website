@@ -31,8 +31,10 @@ A restrição fica na Cloudflare. O código deste repositório público pode ser
 1. Em `aidamsrib.com`, a primeira regra personalizada do WAF deve usar a ação Block e a expressão abaixo. Com um token temporário de leitura da zona e edição do WAF na variável `CLOUDFLARE_API_TOKEN`, execute `node cloudflare.mjs install` para instalar a regra e `node cloudflare.mjs check` para verificá-la. Nenhum desses comandos publica o site.
 
    ```text
-   (http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country ne "BR")
+   (http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country ne "BR" and not (cf.verified_bot_category eq "Page Preview" and http.request.method in {"GET" "HEAD"} and http.request.uri.path in {"/" "/assets/social.jpg"}))
    ```
+
+   A exceção permite apenas GET e HEAD na página inicial e na imagem de compartilhamento por robôs que a Cloudflare classifica como [Page Preview](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/#legacy-categories). Imitar o nome do robô no User-Agent não libera o acesso. O comando de instalação atualiza a regra original na primeira posição. Se a expressão tiver sido personalizada, confira se outra regra ainda bloqueia as prévias.
 
 2. Na conta da Cloudflare, configure um [redirecionamento em massa](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/) do endereço real do projeto em `pages.dev` para `https://aidamsrib.com/`. Inclua subdomínios e subcaminhos e preserve o caminho e a consulta. Assim, URLs individuais de implantação também passam pelo domínio protegido.
 

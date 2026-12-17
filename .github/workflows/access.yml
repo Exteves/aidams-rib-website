@@ -18,12 +18,15 @@ jobs:
           [[ "$country" =~ ^[A-Z]{2}$ && "$country" != BR ]]
           failed=0
           for host in aidamsrib.com www.aidamsrib.com; do
-            for path in / /assets/seamstress.svg; do
+            for path in / /assets/seamstress.svg /assets/social.jpg; do
               status=$(curl -sS --max-time 15 -D headers -o /dev/null -w '%{http_code}' "https://$host$path")
               echo "$host$path returned $status"
               if [[ "$status" != 403 ]] || ! grep -iq '^cf-ray:' headers; then
                 failed=1
               fi
+              spoof=$(curl -sS --max-time 15 -A 'facebookexternalhit/1.1' -o /dev/null -w '%{http_code}' "https://$host$path")
+              echo "$host$path with an unverified crawler name returned $spoof"
+              [[ "$spoof" == 403 ]] || failed=1
             done
           done
           exit "$failed"
