@@ -1,4 +1,4 @@
-name: Verify Brazil-only access
+name: Verify geographic access
 on:
   workflow_dispatch:
   schedule:
@@ -9,24 +9,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Check both domains and a static asset from outside Brazil
+      - name: Check both domains and preview assets for the runner country
         shell: bash
         run: |
           set -euo pipefail
           country=$(curl -fsS --max-time 15 https://www.cloudflare.com/cdn-cgi/trace | sed -n 's/^loc=//p')
           echo "Runner country: $country"
-          [[ "$country" =~ ^[A-Z]{2}$ && "$country" != BR ]]
+          [[ "$country" =~ ^[A-Z]{2}$ ]]
+          case "$country" in
+            CN|RU|IN) expected=403 ;;
+            *) expected=200 ;;
+          esac
           failed=0
           for host in aidamsrib.com www.aidamsrib.com; do
             for path in / /assets/seamstress.svg /assets/social.jpg; do
               status=$(curl -sS --max-time 15 -D headers -o /dev/null -w '%{http_code}' "https://$host$path")
               echo "$host$path returned $status"
-              if [[ "$status" != 403 ]] || ! grep -iq '^cf-ray:' headers; then
+              if [[ "$status" != "$expected" ]] || ! grep -iq '^cf-ray:' headers; then
                 failed=1
               fi
               spoof=$(curl -sS --max-time 15 -A 'facebookexternalhit/1.1' -o /dev/null -w '%{http_code}' "https://$host$path")
               echo "$host$path with an unverified crawler name returned $spoof"
-              [[ "$spoof" == 403 ]] || failed=1
+              [[ "$spoof" == "$expected" ]] || failed=1
             done
           done
           exit "$failed"

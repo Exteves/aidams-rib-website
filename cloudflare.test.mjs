@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ensureBrazilOnly } from './cloudflare.mjs';
+import { ensureCountryBlock } from './cloudflare.mjs';
 
 function mockCloudflare(existing = []) {
   const rules = [...existing];
@@ -25,25 +25,25 @@ function mockCloudflare(existing = []) {
 test('installs once and preserves existing rules', async () => {
   for (const old of [[], [{ action: 'skip' }]]) {
     const { request, rules } = mockCloudflare(old);
-    await ensureBrazilOnly(request, true);
-    await ensureBrazilOnly(request, true);
-    assert.equal(await ensureBrazilOnly(request), 'account');
+    await ensureCountryBlock(request, true);
+    await ensureCountryBlock(request, true);
+    assert.equal(await ensureCountryBlock(request), 'account');
     assert.deepEqual(rules.slice(1), old);
-    assert.equal(rules[0].expression, '(http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country ne "BR" and not (cf.verified_bot_category eq "Page Preview" and http.request.method in {"GET" "HEAD"} and http.request.uri.path in {"/" "/assets/social.jpg"}))');
+    assert.equal(rules[0].expression, '(http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country in {"CN" "RU" "IN"} and not (cf.verified_bot_category eq "Page Preview" and http.request.method in {"GET" "HEAD"} and http.request.uri.path in {"/" "/assets/social.jpg"}))');
     assert.equal(rules[0].action, 'block');
   }
 });
 
 test('rejects missing, disabled, altered or lower priority blocks', async () => {
   const { request, rules } = mockCloudflare();
-  await assert.rejects(ensureBrazilOnly(request));
-  await ensureBrazilOnly(request, true);
+  await assert.rejects(ensureCountryBlock(request));
+  await ensureCountryBlock(request, true);
   const [rule] = rules;
   for (const change of [{ enabled: false }, { action: 'log' }, { expression: 'false' }]) {
-    await assert.rejects(ensureBrazilOnly(mockCloudflare([{ ...rule, ...change }]).request));
+    await assert.rejects(ensureCountryBlock(mockCloudflare([{ ...rule, ...change }]).request));
   }
   rules.unshift({ action: 'skip' });
-  await assert.rejects(ensureBrazilOnly(request));
+  await assert.rejects(ensureCountryBlock(request));
 });
 
 test('upgrades the original Brazil block in place without creating a second block', async () => {
@@ -52,9 +52,19 @@ test('upgrades the original Brazil block in place without creating a second bloc
     expression: '(http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country ne "BR")'
   };
   const { request, rules } = mockCloudflare([original, { action: 'log' }]);
-  await ensureBrazilOnly(request, true);
-  await ensureBrazilOnly(request, true);
+  await ensureCountryBlock(request, true);
+  await ensureCountryBlock(request, true);
   assert.equal(rules.length, 2);
-  assert.equal(rules[0].description, 'Block outside Brazil');
+  assert.equal(rules[0].description, 'AIdam’s Rib - CN, RU, IN');
   assert.equal(rules[1].action, 'log');
+});
+
+test('detects an older Brazil-only rule that would still block visitors', async () => {
+  const { request, rules } = mockCloudflare();
+  await ensureCountryBlock(request, true);
+  const legacy = { ...rules[0], id: 'br', expression: rules[0].expression.replace(
+    'ip.src.country in {"CN" "RU" "IN"}', 'ip.src.country ne "BR"') };
+  rules.push(legacy);
+  await assert.rejects(ensureCountryBlock(request), /regra antiga/);
+  await ensureCountryBlock(mockCloudflare([legacy]).request, true);
 });

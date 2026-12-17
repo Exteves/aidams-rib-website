@@ -22,23 +22,23 @@ O [GitHub Actions](https://github.com/Exteves/aidams-rib-website/actions/workflo
 | Diretório de saída | `public` |
 | Variável de build | `NODE_VERSION=24` |
 
-O Pages repete os testes antes de publicar. Confira o resultado em **Workers & Pages → aidamsrib → Deployments**. O sucesso da etapa `deploy` no GitHub confirma o recebimento do pedido. Se os testes falharem, a versão anterior continua disponível. Para desfazer uma alteração, reverta o commit em `main`. Guarde o endereço do hook como segredo `PAGES_DEPLOY_HOOK` no GitHub Actions. Desative o disparo automático por push no Pages para evitar builds duplicados. Para testar a restrição geográfica, execute **Actions → Verify Brazil-only access → Run workflow** a partir de `main`.
+O Pages repete os testes antes de publicar. Confira o resultado em **Workers & Pages → aidamsrib → Deployments**. O sucesso da etapa `deploy` no GitHub confirma o recebimento do pedido. Se os testes falharem, a versão anterior continua disponível. Para desfazer uma alteração, reverta o commit em `main`. Guarde o endereço do hook como segredo `PAGES_DEPLOY_HOOK` no GitHub Actions. Desative o disparo automático por push no Pages para evitar builds duplicados. Para testar a restrição geográfica, execute **Actions → Verify geographic access → Run workflow** a partir de `main`.
 
-## Acesso pelo Brasil
+## Restrição de acesso por país
 
 A restrição fica na Cloudflare. O código deste repositório público pode ser lido de qualquer país. Antes de publicar, confira as duas proteções abaixo.
 
 1. Em `aidamsrib.com`, a primeira regra personalizada do WAF deve usar a ação Block e a expressão abaixo. Com um token temporário de leitura da zona e edição do WAF na variável `CLOUDFLARE_API_TOKEN`, execute `node cloudflare.mjs install` para instalar a regra e `node cloudflare.mjs check` para verificá-la. Nenhum desses comandos publica o site.
 
    ```text
-   (http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country ne "BR" and not (cf.verified_bot_category eq "Page Preview" and http.request.method in {"GET" "HEAD"} and http.request.uri.path in {"/" "/assets/social.jpg"}))
+   (http.host in {"aidamsrib.com" "www.aidamsrib.com"} and ip.src.country in {"CN" "RU" "IN"} and not (cf.verified_bot_category eq "Page Preview" and http.request.method in {"GET" "HEAD"} and http.request.uri.path in {"/" "/assets/social.jpg"}))
    ```
 
    A exceção permite apenas GET e HEAD na página inicial e na imagem de compartilhamento por robôs que a Cloudflare classifica como [Page Preview](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/#legacy-categories). Imitar o nome do robô no User-Agent não libera o acesso. O comando de instalação atualiza a regra original na primeira posição. Se a expressão tiver sido personalizada, confira se outra regra ainda bloqueia as prévias.
 
 2. Na conta da Cloudflare, configure um [redirecionamento em massa](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/) do endereço real do projeto em `pages.dev` para `https://aidamsrib.com/`. Inclua subdomínios e subcaminhos e preserve o caminho e a consulta. Assim, URLs individuais de implantação também passam pelo domínio protegido.
 
-Associe `aidamsrib.com` e `www.aidamsrib.com` em **Pages → Custom domains**. Mantenha o proxy e o HTTPS ativos. Verifique a página e um arquivo como `/assets/seamstress.svg` em ambos os domínios. Espere HTTP 200 no Brasil e 403 fora do país. A localização depende do IP de saída, inclusive em VPNs. Teste também o redirecionamento do endereço principal e de uma implantação em `pages.dev`.
+Associe `aidamsrib.com` e `www.aidamsrib.com` em **Pages → Custom domains**. Mantenha o proxy e o HTTPS ativos. Verifique a página e um arquivo como `/assets/seamstress.svg` em ambos os domínios. Para visitantes comuns, espere HTTP 403 na China, Rússia e Índia e HTTP 200 nos demais países. O teste automático verifica apenas o país de saída do executor. A localização depende do IP de saída, inclusive em VPNs. Teste também o redirecionamento do endereço principal e de uma implantação em `pages.dev`.
 
 ## Segurança
 
