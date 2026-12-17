@@ -75,3 +75,27 @@ test('the Até Adão gallery uses the collectible format on both sides', () => {
     }
   }
 });
+
+test('link previews work from the static head without JavaScript', () => {
+  const head = readFileSync('public/index.html', 'utf8').split('</head>')[0];
+  const tags = Object.fromEntries([...head.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]+)">/g)]
+    .map(([, key, value]) => [key, value]));
+  assert.equal(tags['og:url'], 'https://aidamsrib.com/');
+  assert.ok(head.includes(`<link rel="canonical" href="${tags['og:url']}">`));
+  assert.equal(tags['og:type'], 'website');
+  assert.equal(tags['og:title'], head.match(/<title>(.+)<\/title>/)[1]);
+  assert.equal(tags['og:description'], tags.description);
+  assert.equal(tags['twitter:card'], 'summary_large_image');
+  for (const key of ['title', 'description', 'image', 'image:alt']) {
+    assert.ok(tags['og:' + key]);
+    assert.equal(tags['twitter:' + key], tags['og:' + key]);
+  }
+  assert.equal(tags['og:image'], 'https://aidamsrib.com/assets/social.jpg');
+  assert.equal(tags['og:image:type'], 'image/jpeg');
+  const jpeg = readFileSync('public/assets/social.jpg');
+  assert.equal(jpeg.readUInt16BE(0), 0xffd8);
+  const frame = jpeg.indexOf(Buffer.from([0xff, 0xc0]));
+  assert.ok(frame > 0);
+  assert.equal(jpeg.readUInt16BE(frame + 5), Number(tags['og:image:height']));
+  assert.equal(jpeg.readUInt16BE(frame + 7), Number(tags['og:image:width']));
+});
